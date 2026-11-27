@@ -35,7 +35,7 @@
                                                                options:NSXPCConnectionPrivileged
         ];
 
-        NSXPCInterface *remoteObjectInterface = [NSXPCInterface interfaceWithProtocol:@protocol(PrivilegesHelperProtocol)];
+        NSXPCInterface *remoteObjectInterface = [NSXPCInterface interfaceWithProtocol:@protocol(DayPrivilegesHelperProtocol)];
                 
         [remoteObjectInterface setClasses:[NSSet setWithObjects:[OSLogEntry class], [NSArray class], nil]
                               forSelector:@selector(logEntriesWithStartDate:endDate:reply:)
@@ -51,7 +51,7 @@
           
             [self->_connection setInvalidationHandler:nil];
             dispatch_async(dispatch_get_main_queue(), ^{
-                os_log(OS_LOG_DEFAULT, "SAPCorp: Helper connection invalidated");
+                os_log(OS_LOG_DEFAULT, "DayPrivileges: Helper connection invalidated");
                 self->_connection = nil;
             });
         }];
@@ -60,7 +60,7 @@
          
             [self->_connection setInterruptionHandler:nil];
             dispatch_async(dispatch_get_main_queue(), ^{
-                os_log(OS_LOG_DEFAULT, "SAPCorp: Helper connection interrupted");
+                os_log(OS_LOG_DEFAULT, "DayPrivileges: Helper connection interrupted");
                 self->_connection = nil;
             });
         }];

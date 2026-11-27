@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>MachServices</key>
+	<dict>
+		<key>se.karleklund.dayprivileges.agent.xpc</key>
+		<true/>
+	</dict>
+	<key>Label</key>
+	<string>se.karleklund.dayprivileges.agent</string>
+	<key>Program</key>
+	<string>/Applications/DayPrivileges.app/Contents/MacOS/DayPrivilegesAgent.app/Contents/MacOS/DayPrivilegesAgent</string>
+	<key>AssociatedBundleIdentifiers</key>
+	<string>se.karleklund.dayprivileges</string>
+	<key>SpawnConstraint</key>
+	<dict>
+		<key>team-identifier</key>
+		<string>YOURTEAMID</string>
+		<key>signing-identifier</key>
+		<string>se.karleklund.dayprivileges.agent</string>
+	</dict>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>KeepAlive</key>
+	<true/>
+</dict>
+</plist>

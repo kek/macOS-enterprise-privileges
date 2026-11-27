@@ -16,12 +16,12 @@
 */
 
 #import <Foundation/Foundation.h>
-#import "PrivilegesHelperProtocol.h"
+#import "DayPrivilegesHelperProtocol.h"
 #import <OSLog/OSLog.h>
 
 /*!
  @class         MTHelperConnection
- @abstract      A class that provides an easy way to connect to the Privileges helper.
+ @abstract      A class that provides an easy way to connect to the DayPrivileges helper.
 */
 
 @interface MTHelperConnection : NSObject

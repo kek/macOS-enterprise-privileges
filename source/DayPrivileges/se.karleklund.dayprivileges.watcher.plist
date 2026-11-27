@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>se.karleklund.dayprivileges.watcher</string>
+	<key>Program</key>
+	<string>/Applications/DayPrivileges.app/Contents/MacOS/DayPrivilegesWatcher</string>
+	<key>WatchPaths</key>
+	<array>
+		<string>/var/db/dslocal/nodes/Default/groups/admin.plist</string>
+	</array>
+	<key>AssociatedBundleIdentifiers</key>
+	<string>se.karleklund.dayprivileges</string>
+	<key>SpawnConstraint</key>
+	<dict>
+		<key>team-identifier</key>
+		<string>YOURTEAMID</string>
+		<key>signing-identifier</key>
+		<string>se.karleklund.dayprivileges.watcher</string>
+	</dict>
+</dict>
+</plist>

@@ -208,7 +208,7 @@
                                                );
                 
                 if (status != noErr) {
-                    os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to ceate default right: (%d)", (int)status);
+                    os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to ceate default right: (%d)", (int)status);
                 }
             }
             

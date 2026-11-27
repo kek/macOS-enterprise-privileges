@@ -6,7 +6,7 @@
       <dict>
          <key>PayloadContent</key>
          <dict>
-            <key>corp.sap.privileges</key>
+            <key>se.karleklund.dayprivileges</key>
             <dict>
                <key>Forced</key>
                <array>
@@ -25,17 +25,17 @@
          <key>PayloadDescription</key>
          <string/>
          <key>PayloadDisplayName</key>
-         <string>Privileges configuration</string>
+         <string>DayPrivileges configuration</string>
          <key>PayloadEnabled</key>
          <true/>
          <key>PayloadIdentifier</key>
-         <string>com.apple.ManagedClient.preferences.36132147-235E-4663-ADA8-2664C67C4DD2</string>
+         <string>com.apple.ManagedClient.preferences.6406CAF8-5AB0-5CCE-897E-482633A0D999</string>
          <key>PayloadOrganization</key>
          <string>SAP SE</string>
          <key>PayloadType</key>
          <string>com.apple.ManagedClient.preferences</string>
          <key>PayloadUUID</key>
-         <string>36132147-235E-4663-ADA8-2664C67C4DD2</string>
+         <string>6406CAF8-5AB0-5CCE-897E-482633A0D999</string>
          <key>PayloadVersion</key>
          <integer>1</integer>
       </dict>
@@ -48,7 +48,7 @@
                <key>BadgesEnabled</key>
                <false/>
                <key>BundleIdentifier</key>
-               <string>corp.sap.privileges.agent</string>
+               <string>se.karleklund.dayprivileges.agent</string>
                <key>NotificationsEnabled</key>
                <true/>
                <key>ShowInLockScreen</key>
@@ -62,13 +62,13 @@
          <key>PayloadDisplayName</key>
          <string>Notifications Payload</string>
          <key>PayloadIdentifier</key>
-         <string>com.apple.notificationsettings.82F3A882-88ED-4B92-8A03-332A9874FDD0</string>
+         <string>com.apple.notificationsettings.AF82F4D7-A31E-5546-8222-20DE9826733A</string>
          <key>PayloadOrganization</key>
          <string>SAP SE</string>
          <key>PayloadType</key>
          <string>com.apple.notificationsettings</string>
          <key>PayloadUUID</key>
-         <string>82F3A882-88ED-4B92-8A03-332A9874FDD0</string>
+         <string>AF82F4D7-A31E-5546-8222-20DE9826733A</string>
          <key>PayloadVersion</key>
          <integer>1</integer>
       </dict>
@@ -76,36 +76,36 @@
          <key>PayloadDisplayName</key>
          <string>Service Management Payload</string>
          <key>PayloadIdentifier</key>
-         <string>com.apple.servicemanagement.AD895F7A-40F5-454A-B70F-6AA00C3738CF</string>
+         <string>com.apple.servicemanagement.708F465E-CA58-5A2F-996C-5165BA49AE96</string>
          <key>PayloadOrganization</key>
          <string>SAP SE</string>
          <key>PayloadType</key>
          <string>com.apple.servicemanagement</string>
          <key>PayloadUUID</key>
-         <string>AD895F7A-40F5-454A-B70F-6AA00C3738CF</string>
+         <string>708F465E-CA58-5A2F-996C-5165BA49AE96</string>
          <key>PayloadVersion</key>
          <integer>1</integer>
          <key>Rules</key>
          <array>
             <dict>
                <key>Comment</key>
-               <string>Approves Privileges and its components</string>
+               <string>Approves DayPrivileges and its components</string>
                <key>RuleType</key>
                <string>TeamIdentifier</string>
                <key>RuleValue</key>
-               <string>7R5ZEU67FQ</string>
+               <string>YOURTEAMID</string>
             </dict>
          </array>
       </dict>
       <dict>
         <key>PayloadUUID</key>
-        <string>AD4DE5E7-D7D4-45D7-8EFA-98F44CC6AD9F</string>
+        <string>DBDACA48-18AF-5BF7-B6A3-91E27E25B306</string>
         <key>PayloadType</key>
         <string>com.apple.system-extension-policy</string>
         <key>PayloadOrganization</key>
         <string>SAP SE</string>
         <key>PayloadIdentifier</key>
-        <string>AD4DE5E7-D7D4-45D7-8EFA-98F44CC6AD9F</string>
+        <string>DBDACA48-18AF-5BF7-B6A3-91E27E25B306</string>
         <key>PayloadDisplayName</key>
         <string>System Extension Payload</string>
         <key>PayloadDescription</key>
@@ -114,32 +114,32 @@
         <integer>1</integer>
         <key>AllowedTeamIdentifiers</key>
         <array>
-          <string>7R5ZEU67FQ</string>
+          <string>YOURTEAMID</string>
         </array>
         <key>AllowedSystemExtensionTypes</key>
         <dict>
-          <key>7R5ZEU67FQ</key>
+          <key>YOURTEAMID</key>
           <array>
             <string>EndpointSecurityExtension</string>
           </array>
         </dict>
         <key>RemovableSystemExtensions</key>
         <dict>
-          <key>7R5ZEU67FQ</key>
+          <key>YOURTEAMID</key>
           <array>
-            <string>corp.sap.privileges.extension</string>
+            <string>se.karleklund.dayprivileges.extension</string>
           </array>
         </dict>
       </dict>
       <dict>
         <key>PayloadUUID</key>
-        <string>822EE324-C02D-4BDF-84AC-409B4A9F9741</string>
+        <string>411AB154-0958-5625-B7BF-887BA6FF45DB</string>
         <key>PayloadType</key>
         <string>com.apple.TCC.configuration-profile-policy</string>
         <key>PayloadOrganization</key>
         <string>SAP SE</string>
         <key>PayloadIdentifier</key>
-        <string>84E4918E-21A6-4D5B-8C3F-D43E96409ECC</string>
+        <string>D645C0F0-5960-5746-9A7E-5C2D99445194</string>
         <key>PayloadDisplayName</key>
         <string>Full Disk Access</string>
         <key>PayloadDescription</key>
@@ -152,9 +152,9 @@
           <array>
             <dict>
               <key>Identifier</key>
-              <string>corp.sap.privileges.extension</string>
+              <string>se.karleklund.dayprivileges.extension</string>
               <key>CodeRequirement</key>
-              <string>anchor apple generic and identifier "corp.sap.privileges.extension" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "7R5ZEU67FQ")</string>
+              <string>anchor apple generic and identifier "se.karleklund.dayprivileges.extension" and (certificate leaf[field.1.2.840.113635.100.6.1.9] /* exists */ or certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "YOURTEAMID")</string>
               <key>IdentifierType</key>
               <string>bundleID</string>
               <key>Allowed</key>
@@ -167,11 +167,11 @@
    <key>PayloadDescription</key>
    <string/>
    <key>PayloadDisplayName</key>
-   <string>SAP Privileges Settings</string>
+   <string>SAP DayPrivileges Settings</string>
    <key>PayloadEnabled</key>
    <true/>
    <key>PayloadIdentifier</key>
-   <string>408756F8-4B31-4296-84BA-6B4B8A73E085</string>
+   <string>B2371D7B-94CC-5624-993D-DDDEB5ED1F8B</string>
    <key>PayloadOrganization</key>
    <string>SAP SE</string>
    <key>PayloadRemovalDisallowed</key>
@@ -181,7 +181,7 @@
    <key>PayloadType</key>
    <string>Configuration</string>
    <key>PayloadUUID</key>
-   <string>67923C22-5FCA-4F48-A63C-02A160A9F089</string>
+   <string>D844020B-9BDC-5842-BBB2-B0A2C105F4D5</string>
    <key>PayloadVersion</key>
    <integer>1</integer>
 </dict>

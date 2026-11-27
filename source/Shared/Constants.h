@@ -15,34 +15,38 @@
     limitations under the License.
 */
 
-#define kMTAppName                                  @"Privileges"
-#define kMTDaemonMachServiceName                    @"corp.sap.privileges.daemon.xpc"
-#define kMTAgentMachServiceName                     @"corp.sap.privileges.agent.xpc"
-#define kMTHelperMachServiceName                    @"corp.sap.privileges.helper.xpc"
-#define kMTExtensionMachServiceName                 @"corp.sap.privileges.extension.xpc"
-#define kMTXPCServiceName                           @"corp.sap.privileges.xpcservice"
+#ifndef DAYPRIVILEGES_HAS_ENDPOINT_SECURITY
+#define DAYPRIVILEGES_HAS_ENDPOINT_SECURITY 1
+#endif
+
+#define kMTAppName                                  @"DayPrivileges"
+#define kMTDaemonMachServiceName                    @"se.karleklund.dayprivileges.daemon.xpc"
+#define kMTAgentMachServiceName                     @"se.karleklund.dayprivileges.agent.xpc"
+#define kMTHelperMachServiceName                    @"se.karleklund.dayprivileges.helper.xpc"
+#define kMTExtensionMachServiceName                 @"se.karleklund.dayprivileges.extension.xpc"
+#define kMTXPCServiceName                           @"se.karleklund.dayprivileges.xpcservice"
 #define kMTQueuedEventsPlistName                    @"QueuedEvents.plist"
-#define kMTAppBundleIdentifier                      @"corp.sap.privileges"
-#define kMTAgentBundleIdentifier                    @"corp.sap.privileges.agent"
-#define kMTCLIBundleIdentifier                      @"corp.sap.privileges.cli"
-#define kMTExtensionBundleIdentifier                @"corp.sap.privileges.extension"
-#define kMTHelperBundleIdentifier                   @"corp.sap.privileges.helper"
-#define kMTAuthRightName                            "corp.sap.privileges.auth"
-#define kMTAppGroupIdentifier                       @"7R5ZEU67FQ.corp.sap.privileges"
-#define kMTDockTilePluginBundleIdentifier           @"corp.sap.privileges.docktileplugin"
-#define kMTErrorDomain                              @"corp.sap.privileges.ErrorDomain"
-#define kMTWebhookEventTypeGranted                  @"corp.sap.privileges.granted"
-#define kMTWebhookEventTypeRevoked                  @"corp.sap.privileges.revoked"
+#define kMTAppBundleIdentifier                      @"se.karleklund.dayprivileges"
+#define kMTAgentBundleIdentifier                    @"se.karleklund.dayprivileges.agent"
+#define kMTCLIBundleIdentifier                      @"se.karleklund.dayprivileges.cli"
+#define kMTExtensionBundleIdentifier                @"se.karleklund.dayprivileges.extension"
+#define kMTHelperBundleIdentifier                   @"se.karleklund.dayprivileges.helper"
+#define kMTAuthRightName                            "se.karleklund.dayprivileges.auth"
+#define kMTAppGroupIdentifier                       @"YOURTEAMID.se.karleklund.dayprivileges"
+#define kMTDockTilePluginBundleIdentifier           @"se.karleklund.dayprivileges.docktileplugin"
+#define kMTErrorDomain                              @"se.karleklund.dayprivileges.ErrorDomain"
+#define kMTWebhookEventTypeGranted                  @"se.karleklund.dayprivileges.granted"
+#define kMTWebhookEventTypeRevoked                  @"se.karleklund.dayprivileges.revoked"
 #define kMTGitHubURL                                @"https://github.com/SAP/macOS-enterprise-privileges"
 #define kMTDiskutilPath                             @"/usr/sbin/diskutil"
 #define kMTspctlPath                                @"/usr/sbin/spctl"
-#define kMTUsagePolicyFileBasePath                  @"/Library/Application Support/Privileges/Policy"
+#define kMTUsagePolicyFileBasePath                  @"/Library/Application Support/DayPrivileges/Policy"
 
 #define kMTAdminGroupID                             80
-#define kMTExpirationDefault                        20
+#define kMTExpirationDefault                        540
 #define kMTReasonMinLengthDefault                   10
 #define kMTReasonMaxLengthDefault                   250
-#define kMTFixedExpirationIntervals                 @[@0, @5, @10, @20, @30, @60]
+#define kMTFixedExpirationIntervals                 @[@0, @5, @10, @20, @30, @60, @540]
 #define kMTRemoteLoggingRetryIntervals              @[@300, @900, @1800, @3600]
 #define kMTRevokeAtLoginThreshold                   60
 #define kMTQueuedEventsMaxDefault                   20
@@ -128,12 +132,12 @@
 #define kMTDefaultsUsagePolicyAcceptedKey                   @"UsagePolicyAccepted"
 
 // NSNotification
-#define kMTNotificationNamePrivilegesDidChange      @"corp.sap.privileges.PrivilegesDidChange"
-#define kMTNotificationNameExpirationTimeLeft       @"corp.sap.privileges.ExpirationTimeLeft"
-#define kMTNotificationNameConfigDidChange          @"corp.sap.privileges.ConfigDidChange"
-#define kMTNotificationCategoryIdentifier           @"corp.sap.privileges.action"
-#define kMTNotificationActionIdentifierRenew        @"corp.sap.privileges.action.renew"
-#define kMTNotificationNameAdminGroupDidChange      @"corp.sap.privileges.AdminGroupDidChange"
+#define kMTNotificationNamePrivilegesDidChange      @"se.karleklund.dayprivileges.DayPrivilegesDidChange"
+#define kMTNotificationNameExpirationTimeLeft       @"se.karleklund.dayprivileges.ExpirationTimeLeft"
+#define kMTNotificationNameConfigDidChange          @"se.karleklund.dayprivileges.ConfigDidChange"
+#define kMTNotificationCategoryIdentifier           @"se.karleklund.dayprivileges.action"
+#define kMTNotificationActionIdentifierRenew        @"se.karleklund.dayprivileges.action.renew"
+#define kMTNotificationNameAdminGroupDidChange      @"se.karleklund.dayprivileges.AdminGroupDidChange"
 #define kMTNotificationNameScreenIsLocked           @"com.apple.screenIsLocked"
 
 // NSNotification user info keys

@@ -20,7 +20,7 @@
 
 /*!
  @class         MTPrivilegesUser
- @abstract      This class provides methods for the current Privileges user to request and revoke administrator privileges.
+ @abstract      This class provides methods for the current DayPrivileges user to request and revoke administrator privileges.
  */
 
 @interface MTPrivilegesUser : NSObject

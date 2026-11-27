@@ -37,7 +37,7 @@
     if (self) {
         
         // we need to make sure that we always get the real console user (even if
-        // someone runs PrivilegesCLI with sudo, for example). So we use
+        // someone runs DayPrivilegesCLI with sudo, for example). So we use
         // SCDynamicStoreCopyConsoleUser instead of NSUserName().
         CFStringRef console_user = SCDynamicStoreCopyConsoleUser(NULL, NULL, NULL);
         _userName = CFBridgingRelease(console_user);
@@ -56,7 +56,7 @@
             
         } else {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to get current console user");
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to get current console user");
 
             self = nil;
         }
@@ -71,7 +71,7 @@
     BOOL isMember = [MTIdentity groupMembershipForUser:[self userName] groupID:kMTAdminGroupID error:&error];
     
     if (error) {
-        os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to get group membership for user %{public}@: %{public}@", [self userName], error);
+        os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to get group membership for user %{public}@: %{public}@", [self userName], error);
     }
     
     return isMember;
@@ -100,7 +100,7 @@
         
         [[[self->_agentConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to agent: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to agent: %{public}@", error);
             if (completionHandler) { completionHandler(NO); }
             
         }] requestAdminRightsWithReason:reason completionHandler:^(BOOL success) {
@@ -117,7 +117,7 @@
         
         [[[self->_agentConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to agent: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to agent: %{public}@", error);
             if (completionHandler) { completionHandler(NO); }
             
         }] revokeAdminRightsWithCompletionHandler:^(BOOL success) {
@@ -134,7 +134,7 @@
         
         [[[self->_agentConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to agent: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to agent: %{public}@", error);
             if (completionHandler) { completionHandler(NO); }
             
         }] renewAdminRightsWithCompletionHandler:^(BOOL success) {
@@ -151,7 +151,7 @@
         
         [[[self->_agentConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to agent: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to agent: %{public}@", error);
             if (completionHandler) { completionHandler(NO, error); }
             
         }] authenticateUserWithCompletionHandler:^(BOOL success, NSError *error) {
@@ -168,7 +168,7 @@
         
         [[[self->_agentConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to agent: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to agent: %{public}@", error);
             if (reply) { reply(nil, 0); }
             
         }] expirationWithReply:^(NSDate *expires, NSUInteger remaining) {
@@ -185,7 +185,7 @@
         
         [[[self->_agentConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to agent: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to agent: %{public}@", error);
             if (reply) { reply(NO); }
             
         }] isExecutableFileAtURL:url reply:^(BOOL isExecutable) {

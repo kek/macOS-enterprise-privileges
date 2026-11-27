@@ -46,7 +46,7 @@
         
         [[[self->_helperConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to helper: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to helper: %{public}@", error);
             if (reply) { reply(extensionStatus); }
             
         }] extensionStatusWithReply:^(NSString *status) {
@@ -62,7 +62,7 @@
         
         [[[self->_helperConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to helper: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to helper: %{public}@", error);
             if (completionHandler) { completionHandler(NO, error); }
             
         }] enableExtensionWithCompletionHandler:^(BOOL success, NSError *error) {
@@ -78,7 +78,7 @@
         
         [[[self->_helperConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to helper: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to helper: %{public}@", error);
             if (completionHandler) { completionHandler(NO, error); }
             
         }] disableExtensionWithCompletionHandler:^(BOOL success, NSError *error) {
@@ -94,7 +94,7 @@
         
         [[[self->_helperConnection connection] remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to helper: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to helper: %{public}@", error);
             if (completionHandler) { completionHandler(NO, error); }
             
         }] suspendExtensionWithCompletionHandler:^(BOOL success, NSError *error) {

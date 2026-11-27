@@ -22,7 +22,7 @@
 
 /*!
  @class         MTPrivileges
- @abstract      This class provides methods for handling Privileges settings.
+ @abstract      This class provides methods for handling DayPrivileges settings.
  */
 
 @interface MTPrivileges : NSObject
@@ -221,15 +221,15 @@
 
 /*!
  @method        hideOtherWindows
- @abstract      Get whether all other windows than the Privileges window should be hided after launching Privileges.
- @discussion    Returns YES if Privileges should hide windows of other applications, otherwise returns NO.
+ @abstract      Get whether all other windows than the DayPrivileges window should be hided after launching DayPrivileges.
+ @discussion    Returns YES if DayPrivileges should hide windows of other applications, otherwise returns NO.
  */
 - (BOOL)hideOtherWindows;
 
 /*!
  @method        setHideOtherWindows:
- @abstract      Set whether all other windows than the Privileges window should be hided after launching Privileges.
- @param         hide A boolean indicating if Privileges should hide windows of other applications (YES) or not (NO).
+ @abstract      Set whether all other windows than the DayPrivileges window should be hided after launching DayPrivileges.
+ @param         hide A boolean indicating if DayPrivileges should hide windows of other applications (YES) or not (NO).
  */
 - (void)setHideOtherWindows:(BOOL)hide;
 
@@ -374,14 +374,14 @@
  @method        renewalCustomAction
  @abstract      Get the configuration for the custom renewal action.
  @discussion    Returns a dictionary containing the rconfiguration for the custom renewal action or nil if no custom action
-                is configured. For valid configuration keys, see the Privileges.mobileconfig file located in the Resources
+                is configured. For valid configuration keys, see the DayPrivileges.mobileconfig file located in the Resources
                 folder of the Privilege app bundle.
  */
 - (NSDictionary*)renewalCustomAction;
 
 /*!
  @method        renewalNotificationInterval
- @abstract      Get the number of minutes before the expiration of administrator privileges when Privileges should notify users to renew their privileges.
+ @abstract      Get the number of minutes before the expiration of administrator privileges when DayPrivileges should notify users to renew their privileges.
  @discussion    Returns the number of minutes or the default of 1 if not otherwise configured.
  */
 - (NSUInteger)renewalNotificationInterval;
@@ -403,28 +403,28 @@
 
 /*!
  @method        showInMenuBar
- @abstract      Get whether Privileges should be displayed in the Menu Bar.
- @discussion    Returns YES if Privileges should be displayed in the Menu Bar, otherwise returns NO.
+ @abstract      Get whether DayPrivileges should be displayed in the Menu Bar.
+ @discussion    Returns YES if DayPrivileges should be displayed in the Menu Bar, otherwise returns NO.
  */
 - (BOOL)showInMenuBar;
 
 /*!
  @method        setShowInMenuBar:
- @abstract      Set whether Privileges should be displayed in the Menu Bar.
- @param         show A boolean indicating if Privileges should be displayed in the Menu Bar (YES) or not (NO).
+ @abstract      Set whether DayPrivileges should be displayed in the Menu Bar.
+ @param         show A boolean indicating if DayPrivileges should be displayed in the Menu Bar (YES) or not (NO).
  */
 - (void)setShowInMenuBar:(BOOL)show;
 
 /*!
  @method        showInMenuBarIsForced
- @abstract      Get whether setting for displaying Privileges in the Menu Bar has been forced.
+ @abstract      Get whether setting for displaying DayPrivileges in the Menu Bar has been forced.
  @discussion    Returns YES if the setting was forced by a configuration profile, otherwise returns NO.
  */
 - (BOOL)showInMenuBarIsForced;
 
 /*!
  @method        showRemainingTimeInMenuBar
- @abstract      Get whether the remaining admin time should be displayed if Privileges is displayed in the Menu Bar.
+ @abstract      Get whether the remaining admin time should be displayed if DayPrivileges is displayed in the Menu Bar.
  @discussion    Returns YES if the remaining admin time should be displayed, otherwise returns NO.
  */
 - (BOOL)showRemainingTimeInMenuBar;
@@ -499,7 +499,7 @@
 
 /*!
  @method        openMainApplication
- @abstract      Opens the Privileges application.
+ @abstract      Opens the DayPrivileges application.
  */
 + (void)openMainApplication;
 

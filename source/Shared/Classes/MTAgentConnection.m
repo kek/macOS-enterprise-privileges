@@ -80,7 +80,7 @@
            
             if (error) {
                 
-                os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to XPC Service: %{public}@", error);
+                os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to XPC Service: %{public}@", error);
                 if (completionHandler) { completionHandler(nil, error); }
                 
             } else {
@@ -105,7 +105,7 @@
     if (!_xpcServiceConnection) {
 
         _xpcServiceConnection = [[NSXPCConnection alloc] initWithServiceName:kMTXPCServiceName];
-        [_xpcServiceConnection setRemoteObjectInterface:[NSXPCInterface interfaceWithProtocol:@protocol(PrivilegesXPCProtocol)]];
+        [_xpcServiceConnection setRemoteObjectInterface:[NSXPCInterface interfaceWithProtocol:@protocol(DayPrivilegesXPCProtocol)]];
         
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Warc-retain-cycles"
@@ -116,7 +116,7 @@
                 self.remoteObjectProxy = nil;
                 self.listenerEndpoint = nil;
                 self.xpcServiceConnection = nil;
-                os_log(OS_LOG_DEFAULT, "SAPCorp: XPC Service connection invalidated");
+                os_log(OS_LOG_DEFAULT, "DayPrivileges: XPC Service connection invalidated");
             });
         }];
         
@@ -127,7 +127,7 @@
                 self.remoteObjectProxy = nil;
                 self.listenerEndpoint = nil;
                 self.xpcServiceConnection = nil;
-                os_log(OS_LOG_DEFAULT, "SAPCorp: XPC Service connection interrupted");
+                os_log(OS_LOG_DEFAULT, "DayPrivileges: XPC Service connection interrupted");
             });
         }];
 #pragma clang diagnostic pop
@@ -143,7 +143,7 @@
         _connection = [[NSXPCConnection alloc] initWithMachServiceName:kMTAgentMachServiceName
                                                                options:0
         ];
-        [_connection setRemoteObjectInterface:[NSXPCInterface interfaceWithProtocol:@protocol(PrivilegesAgentProtocol)]];
+        [_connection setRemoteObjectInterface:[NSXPCInterface interfaceWithProtocol:@protocol(DayPrivilegesAgentProtocol)]];
         
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Warc-retain-cycles"
@@ -151,7 +151,7 @@
           
             [self->_connection setInvalidationHandler:nil];
             dispatch_async(dispatch_get_main_queue(), ^{
-                os_log(OS_LOG_DEFAULT, "SAPCorp: Agent connection invalidated");
+                os_log(OS_LOG_DEFAULT, "DayPrivileges: Agent connection invalidated");
                 self->_connection = nil;
             });
         }];
@@ -160,7 +160,7 @@
          
             [self->_connection setInterruptionHandler:nil];
             dispatch_async(dispatch_get_main_queue(), ^{
-                os_log(OS_LOG_DEFAULT, "SAPCorp: Agent connection interrupted");
+                os_log(OS_LOG_DEFAULT, "DayPrivileges: Agent connection interrupted");
                 self->_connection = nil;
             });
         }];
@@ -178,7 +178,7 @@
     if (!_connection && endpoint) {
         
         _connection = [[NSXPCConnection alloc] initWithListenerEndpoint:endpoint];
-        [_connection setRemoteObjectInterface:[NSXPCInterface interfaceWithProtocol:@protocol(PrivilegesAgentProtocol)]];
+        [_connection setRemoteObjectInterface:[NSXPCInterface interfaceWithProtocol:@protocol(DayPrivilegesAgentProtocol)]];
         if (exportedObject) { [_connection setExportedObject:exportedObject]; }
         
 #pragma clang diagnostic push
@@ -190,7 +190,7 @@
                 self.remoteObjectProxy = nil;
                 self.listenerEndpoint = nil;
                 self.connection = nil;
-                os_log(OS_LOG_DEFAULT, "SAPCorp: Agent connection invalidated");
+                os_log(OS_LOG_DEFAULT, "DayPrivileges: Agent connection invalidated");
             });
         }];
         
@@ -201,14 +201,14 @@
                 self.remoteObjectProxy = nil;
                 self.listenerEndpoint = nil;
                 self.connection = nil;
-                os_log(OS_LOG_DEFAULT, "SAPCorp: Agent connection interrupted");
+                os_log(OS_LOG_DEFAULT, "DayPrivileges: Agent connection interrupted");
             });
         }];
 #pragma clang diagnostic pop
         
         _remoteObjectProxy = [_connection remoteObjectProxyWithErrorHandler:^(NSError *error) {
             
-            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "SAPCorp: Failed to connect to agent: %{public}@", error);
+            os_log_with_type(OS_LOG_DEFAULT, OS_LOG_TYPE_FAULT, "DayPrivileges: Failed to connect to agent: %{public}@", error);
             
             if (self->_delegate && [self->_delegate respondsToSelector:@selector(connection:didFailWithError:)]) {
                 [self->_delegate connection:[self connection] didFailWithError:error];

@@ -21,7 +21,7 @@
 
 /*!
  @method        enableWithCompletionHandler:
- @abstract      Enable the Privileges system extension.
+ @abstract      Enable the DayPrivileges system extension.
  @param         completionHandler The handler to call when the request is complete.
  @discussion    Returns YES if the extension was successfully enabled, otherwise returns NO. In case of an error
                 the error object might contain information about the error that caused the operation to fail.
@@ -30,7 +30,7 @@
 
 /*!
  @method        disableWithCompletionHandler:
- @abstract      Disable the Privileges system extension.
+ @abstract      Disable the DayPrivileges system extension.
  @param         completionHandler The handler to call when the request is complete.
  @discussion    Returns YES if the extension was successfully disabled, otherwise returns NO. In case of an error
                 the error object might contain information about the error that caused the operation to fail.
@@ -39,7 +39,7 @@
 
 /*!
  @method        suspendWithCompletionHandler:
- @abstract      Suspend the Privileges system extension.
+ @abstract      Suspend the DayPrivileges system extension.
  @param         completionHandler The handler to call when the request is complete.
  @discussion    Returns YES if the extension was successfully suspended, otherwise returns NO. In case of an error
                 the error object might contain information about the error that caused the operation to fail.
@@ -48,7 +48,7 @@
 
 /*!
  @method        extensionStatusWithReply:
- @abstract      Get the status of the Privileges system extension.
+ @abstract      Get the status of the DayPrivileges system extension.
  @param         reply The handler to call when the request is complete.
  @discussion    Returns the status of the extension as an NSString object.
 */

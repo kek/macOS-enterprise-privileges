@@ -1,3 +1,11 @@
+# DayPrivileges
+
+Personal fork of SAP Privileges 2.6.0 with a nine-hour default timeout and menu bar interface. Uses its own application, settings, service, notification, and installer identifiers.
+
+See [FORK.md](FORK.md) for build, test, signing, packaging, and coexistence details.
+
+---
+
 <img src="https://github.com/SAP/macOS-enterprise-privileges/blob/main/readme_images/banner.png" width="879"><br/>
 
 <br/>

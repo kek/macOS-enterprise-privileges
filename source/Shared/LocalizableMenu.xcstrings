@@ -49,19 +49,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renew Privileges"
+            "value" : "Renew DayPrivileges"
           }
         },
         "en-AU" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renew Privileges"
+            "value" : "Renew DayPrivileges"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Renew Privileges"
+            "value" : "Renew DayPrivileges"
           }
         },
         "es" : {
@@ -300,19 +300,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request Privileges"
+            "value" : "Request DayPrivileges"
           }
         },
         "en-AU" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request Privileges"
+            "value" : "Request DayPrivileges"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Request Privileges"
+            "value" : "Request DayPrivileges"
           }
         },
         "es" : {
@@ -551,19 +551,19 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revert Privileges"
+            "value" : "Revert DayPrivileges"
           }
         },
         "en-AU" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revert Privileges"
+            "value" : "Revert DayPrivileges"
           }
         },
         "en-GB" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Revert Privileges"
+            "value" : "Revert DayPrivileges"
           }
         },
         "es" : {

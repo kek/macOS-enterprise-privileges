@@ -180,7 +180,7 @@
         } else {
                 
             // Because our Dock Tile plugin cannot access our group container we also
-            // check ~/Library/Preferences/corp.sap.privileges.docktileplugin which the
+            // check ~/Library/Preferences/se.karleklund.dayprivileges.docktileplugin which the
             // Dock Tile plugin can read. This is the only app setting the Dock needs
             // access to.
             NSUserDefaults *privilegesSharedDefaults = [[NSUserDefaults alloc] initWithSuiteName:kMTDockTilePluginBundleIdentifier];
@@ -228,7 +228,7 @@
     // Because our Dock Tile plugin can't access our group container, and
     // because of a bug in macOS 15, it can't access the application's
     // container directory either, the application needs a sandbox exception to
-    // write values to ~/Library/Preferences/corp.sap.privileges.docktileplugin,
+    // write values to ~/Library/Preferences/se.karleklund.dayprivileges.docktileplugin,
     // which the Dock Tile plugin can then read.
     NSUserDefaults *privilegesSharedDefaults = [[NSUserDefaults alloc] initWithSuiteName:kMTDockTilePluginBundleIdentifier];
     [privilegesSharedDefaults setInteger:interval forKey:kMTDefaultsExpirationIntervalKey];
@@ -245,7 +245,7 @@
     return returnValue;
 }
 
-- (BOOL)expirationIntervalIsForced;
+- (BOOL)expirationIntervalIsForced
 {
     return [_userDefaults objectIsForcedForKey:kMTDefaultsExpirationIntervalKey];
 }
@@ -268,7 +268,10 @@
 
 - (BOOL)authenticationRequired
 {
-    return ([_userDefaults objectIsForcedForKey:kMTDefaultsAuthRequiredKey] && [_userDefaults boolForKey:kMTDefaultsAuthRequiredKey]);
+    // Preserve an authentication requirement in the independent fork, even
+    // though the original app's managed preferences no longer apply here.
+    return ![_userDefaults objectForKey:kMTDefaultsAuthRequiredKey] ||
+           [_userDefaults boolForKey:kMTDefaultsAuthRequiredKey];
 }
 
 - (BOOL)revokePrivilegesAtLogin
@@ -484,7 +487,7 @@
         } else {
             
             // Because our Dock Tile plugin cannot access our group container we also
-            // check ~/Library/Preferences/corp.sap.privileges.docktileplugin which the
+            // check ~/Library/Preferences/se.karleklund.dayprivileges.docktileplugin which the
             // Dock Tile plugin can read. This is the only app setting the Dock needs
             // access to.
             NSUserDefaults *privilegesSharedDefaults = [[NSUserDefaults alloc] initWithSuiteName:kMTDockTilePluginBundleIdentifier];
@@ -511,7 +514,7 @@
     // Because our Dock Tile plugin can't access our group container, and
     // because of a bug in macOS 15, it can't access the application's
     // container directory either, the application needs a sandbox exception to
-    // write values to ~/Library/Preferences/corp.sap.privileges.docktileplugin,
+    // write values to ~/Library/Preferences/se.karleklund.dayprivileges.docktileplugin,
     // which the Dock Tile plugin can then read.
     NSUserDefaults *privilegesSharedDefaults = [[NSUserDefaults alloc] initWithSuiteName:kMTDockTilePluginBundleIdentifier];
     [privilegesSharedDefaults setBool:isAllowed forKey:kMTDefaultsAllowPrivilegeRenewalKey];
@@ -615,14 +618,14 @@
 
 - (BOOL)showInMenuBar
 {
-    BOOL show = NO;
+    BOOL show = YES;
     
     if ([_userDefaults objectForKey:kMTDefaultsShowInMenuBarKey]) {
         
         show = [_userDefaults boolForKey:kMTDefaultsShowInMenuBarKey];
         
     // if we got no value back, we try to get the value from our app group defaults
-    } else {
+    } else if ([_appGroupDefaults objectForKey:kMTDefaultsShowInMenuBarKey]) {
         
         show = [_appGroupDefaults boolForKey:kMTDefaultsShowInMenuBarKey];
     }
@@ -637,11 +640,8 @@
 
 - (void)setShowInMenuBar:(BOOL)show
 {
-    if (show) {
-        [_appGroupDefaults setBool:YES forKey:kMTDefaultsShowInMenuBarKey];
-    } else {
-        [_appGroupDefaults removeObjectForKey:kMTDefaultsShowInMenuBarKey];
-    }
+    // Save explicit false too: absence now means enabled by default.
+    [_appGroupDefaults setBool:show forKey:kMTDefaultsShowInMenuBarKey];
 }
 
 - (BOOL)showRemainingTimeInMenuBar
@@ -685,12 +685,12 @@
 
 - (BOOL)enableSystemExtension
 {
-    return ([_userDefaults objectIsForcedForKey:kMTDefaultsEnableSystemExtensionKey] && [_userDefaults boolForKey:kMTDefaultsEnableSystemExtensionKey]);
+    return (DAYPRIVILEGES_HAS_ENDPOINT_SECURITY && [_userDefaults objectIsForcedForKey:kMTDefaultsEnableSystemExtensionKey] && [_userDefaults boolForKey:kMTDefaultsEnableSystemExtensionKey]);
 }
 
 - (BOOL)systemExtensionIsForced
 {
-    return ([_userDefaults objectIsForcedForKey:kMTDefaultsEnableSystemExtensionKey]);
+    return (DAYPRIVILEGES_HAS_ENDPOINT_SECURITY && [_userDefaults objectIsForcedForKey:kMTDefaultsEnableSystemExtensionKey]);
 }
 
 - (NSAttributedString*)policyBanner
@@ -729,7 +729,7 @@
         } else {
             
             // Because our Dock Tile plugin cannot access our group container we also
-            // check ~/Library/Preferences/corp.sap.privileges.docktileplugin which the
+            // check ~/Library/Preferences/se.karleklund.dayprivileges.docktileplugin which the
             // Dock Tile plugin can read. This is the only app setting the Dock needs
             // access to.
             NSUserDefaults *privilegesSharedDefaults = [[NSUserDefaults alloc] initWithSuiteName:kMTDockTilePluginBundleIdentifier];
@@ -749,7 +749,7 @@
     // Because our Dock Tile plugin can't access our group container, and
     // because of a bug in macOS 15, it can't access the application's
     // container directory either, the application needs a sandbox exception to
-    // write values to ~/Library/Preferences/corp.sap.privileges.docktileplugin,
+    // write values to ~/Library/Preferences/se.karleklund.dayprivileges.docktileplugin,
     // which the Dock Tile plugin can then read.
     NSUserDefaults *privilegesSharedDefaults = [[NSUserDefaults alloc] initWithSuiteName:kMTDockTilePluginBundleIdentifier];
     
