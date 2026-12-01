@@ -22,6 +22,10 @@
 #import "MTHelperConnection.h"
 #import "Constants.h"
 #import <OSLog/OSLog.h>
+#import "Classes/MTTerminalInput.h"
+#import <unistd.h>
+#import <string.h>
+#import <readpassphrase.h>
 
 @interface Main : NSObject
 @property (nonatomic, strong, readwrite) MTSystemExtension *systemExtension;
@@ -41,6 +45,10 @@
     _shouldTerminate = YES;
     
     MTProcessInfo *appArguments = [[MTProcessInfo alloc] init];
+    if ([[appArguments arguments] containsObject:@"--help"]) {
+        [self printUsage];
+        return 0;
+    }
     BOOL rootAllowed = ([appArguments systemExtension] || [appArguments showVersion]);
 
 #if !DAYPRIVILEGES_HAS_ENDPOINT_SECURITY
@@ -414,8 +422,19 @@
                             
                             if (![privilegesApp policyAccepted]) {
                                 
-                                [self writeConsole:@"Before using this application to request administrator privileges,\nyour administrator requires you to accept the usage policy. To do so,\nplease run the DayPrivileges application and accept the policy.\n"];
-                                return 8;
+                                [self writeConsole:[[privilegesApp policyBanner] string]];
+                                if (!isatty(STDIN_FILENO)) {
+                                    [self writeConsole:@"Usage policy acceptance requires an interactive terminal. Run --add in a terminal first."];
+                                    return 8;
+                                }
+                                fprintf(stderr, "Accept this usage policy? Type yes to continue: ");
+                                fflush(stderr);
+                                NSString *answer = MTTerminalReadLine(stdin, 16);
+                                if (![answer isEqualToString:@"yes"]) {
+                                    [self writeConsole:@"Usage policy was not accepted. Privileges were not changed."];
+                                    return 8;
+                                }
+                                [privilegesApp setPolicyAccepted:YES];
                             }
                             
 #pragma mark - Reason
@@ -429,7 +448,7 @@
                                 
                                 if (reasonText) {
                                     
-                                    if ([privilegesApp checkReasonString:[privilegesApp cleanedReasonStringWithString:reasonText]]) {
+                                    if (reasonText.length <= maxReasonLength && [privilegesApp checkReasonString:[privilegesApp cleanedReasonStringWithString:reasonText]]) {
                                         
                                         privilegesReason = reasonText;
                                         
@@ -441,24 +460,23 @@
                                     
                                 } else {
                                     
+                                    if (!isatty(STDIN_FILENO)) {
+                                        [self writeConsole:@"A reason is required. Supply --reason text when no terminal is available."];
+                                        return 4;
+                                    }
                                     while (!privilegesReason) {
-                                        
-                                        NSMutableData *zeroedData = [NSMutableData dataWithCapacity:maxReasonLength];
-                                        const void *bufferBytes = [zeroedData bytes];
-                                        char *buffer = (char*)bufferBytes;
-                                        char *reason = NULL;
-                                        
-                                        printf("Please enter the reason you need administrator privileges (at least %ld characters): ", (long)minReasonLength);
-                                        reason = fgets(buffer, (int)maxReasonLength, stdin);
-                                        
-                                        reasonText = [NSString stringWithUTF8String:reason];
-                                        
-                                        if ([privilegesApp checkReasonString:[privilegesApp cleanedReasonStringWithString:reasonText]]) {
-                                            
+                                        fprintf(stderr, "Please enter the reason you need administrator privileges (%ld–%ld characters): ",
+                                                (long)minReasonLength, (long)maxReasonLength);
+                                        fflush(stderr);
+                                        reasonText = MTTerminalReadLine(stdin, (NSUInteger)maxReasonLength * 4);
+                                        if (!reasonText) {
+                                            [self writeConsole:@"Unable to read a valid reason. Privileges were not changed."];
+                                            return 4;
+                                        }
+                                        reasonText = [privilegesApp cleanedReasonStringWithString:reasonText];
+                                        if (reasonText.length <= maxReasonLength && [privilegesApp checkReasonString:reasonText]) {
                                             privilegesReason = reasonText;
-                                            
                                         } else {
-                                            
                                             [self writeConsole:@"The provided reason does not match the requirements!"];
                                         }
                                     }
@@ -470,63 +488,38 @@
                             if (([privilegesApp authenticationRequired] && !renewAdminPrivileges) ||
                                 ([privilegesApp authenticationRequired] && renewAdminPrivileges && [privilegesApp renewalFollowsAuthSetting])) {
                                 
-                                __block BOOL authSuccess = NO;
-                                __block BOOL biometricsRequired = NO;
-                                
-                                if ([privilegesApp biometricAuthenticationRequired] && ![privilegesApp allowCLIBiometricAuthentication]) {
-                                    
-                                    [self writeConsole:@"Biometric authentication is required but has not been enabled for DayPrivilegesCLI"];
-                                    exitCode = 1;
-                                    
-                                } else {
-                                    
-                                    int i = 3;
-                                    
-                                    while (i > 0 && !authSuccess && !biometricsRequired) {
-                                        
-                                        if ([privilegesApp allowCLIBiometricAuthentication]) {
-                                            
-                                            [[privilegesApp currentUser] authenticateWithCompletionHandler:^(BOOL success, NSError *error) {
-                                                
-                                                authSuccess = success;
-                                                biometricsRequired = (error && ([error code] == 130 || [error code] == 140));
-                                                dispatch_semaphore_signal(semaphore);
-                                            }];
-                                            
-                                            dispatch_semaphore_wait(semaphore, DISPATCH_TIME_FOREVER);
-                                        }
-                                        
-                                        if (!authSuccess) {
-                                            
-                                            i--;
-                                            
-                                            if (![privilegesApp biometricAuthenticationRequired]) {
-                                                
-                                                char *password = getpass("Please enter your account password: ");
-                                                NSString *userPassword = [NSString stringWithUTF8String:password];
-                                                
-                                                if ([userPassword length] > 0 && [MTIdentity verifyPassword:userPassword forUser:[[privilegesApp currentUser] userName]]) {
-                                                    
-                                                    authSuccess = YES;
-                                                    
-                                                } else if (i > 0) {
-                                                    
-                                                    [self writeConsole:@"Sorry, try again"];
-                                                }
-                                            }
-                                        }
+                                // CLI authentication never delegates to the agent's graphical UI.
+                                if ([privilegesApp biometricAuthenticationRequired]) {
+                                    [self writeConsole:@"Managed policy requires biometric authentication, which is unavailable in this terminal-only CLI."];
+                                    return 1;
+                                }
+                                if (!isatty(STDIN_FILENO)) {
+                                    [self writeConsole:@"Password authentication requires an interactive terminal. Passwords are not accepted as arguments or piped input."];
+                                    return 1;
+                                }
+                                BOOL authSuccess = NO;
+                                for (int attempt = 0; attempt < 3 && !authSuccess; attempt++) {
+                                    char passwordBuffer[1024] = {0};
+                                    char *password = readpassphrase("Please enter your account password: ",
+                                                                    passwordBuffer, sizeof(passwordBuffer), RPP_REQUIRE_TTY);
+                                    if (!password) {
+                                        [self writeConsole:@"Unable to read password. Privileges were not changed."];
+                                        return 1;
                                     }
-                                    
-                                    if (!authSuccess) {
-                                        
-                                        if (biometricsRequired) {
-                                            [self writeConsole:@"Biometric authentication required!"];
-                                        } else {
-                                            [self writeConsole:@"3 incorrect password attempts"];
-                                        }
-                                        
-                                        exitCode = 1;
+                                    NSString *userPassword = [NSString stringWithUTF8String:password];
+                                    authSuccess = ([userPassword length] > 0 &&
+                                                   [MTIdentity verifyPassword:userPassword forUser:[[privilegesApp currentUser] userName]]);
+                                    volatile char *passwordBytes = password;
+                                    for (size_t byte = 0, length = strlen(password); byte < length; byte++) {
+                                        passwordBytes[byte] = 0;
                                     }
+                                    if (!authSuccess && attempt < 2) {
+                                        [self writeConsole:@"Sorry, try again"];
+                                    }
+                                }
+                                if (!authSuccess) {
+                                    [self writeConsole:@"3 incorrect password attempts"];
+                                    return 1;
                                 }
                             }
                             
@@ -634,6 +627,10 @@
 - (void)printUsage
 {
     fprintf(stderr, "\nUsage: DayPrivilegesCLI <arg>\n\n");
+    fprintf(stderr, "Privilege requests use terminal password, reason, and policy prompts.\n");
+    fprintf(stderr, "No authentication dialogs are opened. Biometric-only policy fails closed.\n");
+    fprintf(stderr, "Requires the signed app and services installed for the logged-in user.\n\n");
+    fprintf(stderr, "  --help                    Shows this help.\n\n");
     fprintf(stderr, "  " ANSI_BOLD "-a, --add" ANSI_RESET " [" ANSI_BOLD "-n, --reason" ANSI_RESET " " ANSI_UNDERLINE "text" ANSI_RESET "]\n\n");
     fprintf(stderr, "           Adds the current user to the admin group.\n\n");
     fprintf(stderr, "           " ANSI_BOLD "-n, --reason" ANSI_RESET " " ANSI_UNDERLINE "text" ANSI_RESET "\n");

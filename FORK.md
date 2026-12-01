@@ -38,6 +38,40 @@ python3 tests/check_identity.py
 
 The default build is unsigned and is for compilation and policy verification. Its app is at `build/Build/Products/Release/DayPrivileges.app`. Tests exercise the built production policy against in-memory settings and inspect the actual bundle identities and launch services. They do not install helpers or change account privileges.
 
+## Terminal CLI
+
+The installer adds `DayPrivilegesCLI` to the PATH for new terminal sessions. You
+can also run `/Applications/DayPrivileges.app/Contents/MacOS/DayPrivilegesCLI`
+directly. Use it as your normal logged-in account, without `sudo`:
+
+```sh
+DayPrivilegesCLI --add
+DayPrivilegesCLI --add --reason 'Install development tools'
+DayPrivilegesCLI --status
+DayPrivilegesCLI --remove
+DayPrivilegesCLI --help
+```
+
+Privilege requests use terminal prompts for your account password (hidden input),
+any required reason, and usage policy acceptance. Type `yes` after reading the
+policy to accept it. Repeating `--add` renews an existing session when renewal is
+allowed. Authentication never opens a biometric or smart card dialog, even when
+CLI biometrics are enabled in settings. A managed requirement for biometrics
+returns exit code 1 instead of falling back to a password.
+
+Without an interactive terminal, required password authentication fails with
+exit code 1, missing reasons with 4, and unaccepted policies with 8. Supply
+`--reason` for scripts; passwords are never accepted as arguments or piped input.
+Reason and policy prompts stop safely on EOF. The CLI retains managed limits,
+authentication requirements, and the agent's expiration timer.
+
+This supports terminal use within the logged-in user's macOS session. A signed
+installation with its agent and privileged services is required; it does not
+provide a standalone SSH-only daemon. Background menu bar indicators and
+notifications may still appear, but privilege requests require no clicks. System
+extension management (`--extension on/off`) is separate and may require macOS
+approval outside the terminal.
+
 ## Signing
 
 ### Local developer build without Endpoint Security

@@ -35,6 +35,14 @@ cmd += ["-o", str(test_executable)]
 subprocess.run(cmd, env=env, check=True)
 subprocess.run([str(test_executable)], check=True)
 
+# Link the actual CLI flow to in-memory test doubles, then drive its prompts
+# through a separate pseudo-terminal. These checks cannot change real privileges.
+terminal_executable = derived / "TerminalCLITests"
+terminal_cmd = ["tests/TerminalCLITests.m" if item == "tests/ForkPolicyTests.m" else
+                str(terminal_executable) if item == str(test_executable) else item for item in cmd]
+subprocess.run(terminal_cmd, env=env, check=True)
+subprocess.run(["python3", "tests/check_terminal_cli.py", str(terminal_executable)], check=True)
+
 for name in ("Release-Info.plist", "Beta-Info.plist"):
     with (source_root / "DayPrivileges" / name).open("rb") as stream:
         info = plistlib.load(stream)
