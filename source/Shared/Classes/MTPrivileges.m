@@ -646,14 +646,14 @@
 
 - (BOOL)showRemainingTimeInMenuBar
 {
-    BOOL show = NO;
+    BOOL show = YES;
     
     if ([_userDefaults objectForKey:kMTDefaultsShowRemainingTimeInMenuBarKey]) {
         
         show = [_userDefaults boolForKey:kMTDefaultsShowRemainingTimeInMenuBarKey];
         
     // if we got no value back, we try to get the value from our app group defaults
-    } else {
+    } else if ([_appGroupDefaults objectForKey:kMTDefaultsShowRemainingTimeInMenuBarKey]) {
         
         show = [_appGroupDefaults boolForKey:kMTDefaultsShowRemainingTimeInMenuBarKey];
     }
@@ -668,11 +668,7 @@
 
 - (void)setShowRemainingTimeInMenuBar:(BOOL)show
 {
-    if (show) {
-        [_appGroupDefaults setBool:YES forKey:kMTDefaultsShowRemainingTimeInMenuBarKey];
-    } else {
-        [_appGroupDefaults removeObjectForKey:kMTDefaultsShowRemainingTimeInMenuBarKey];
-    }
+    [_appGroupDefaults setBool:show forKey:kMTDefaultsShowRemainingTimeInMenuBarKey];
 }
 
 - (BOOL)smartCardSupportEnabled

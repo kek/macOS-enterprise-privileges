@@ -2081,7 +2081,7 @@
       }, 
       "ShowRemainingTimeInMenuBar": { 
          "type": "boolean", 
-         "default": false, 
+         "default": true,
          "title": "Show Remaining Time In Menu Bar", 
          "description": "When set to true, a timer displaying the remaining admin time is shown in the DayPrivileges status item.", 
          "links": [

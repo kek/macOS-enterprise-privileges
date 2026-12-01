@@ -438,7 +438,8 @@ OSStatus SecTaskValidateForRequirement(SecTaskRef task, CFStringRef requirement)
                 });
             }
         }];
-        
+
+        [self showStatusItem:[self->_privilegesApp showInMenuBar]];
     });
 }
 
@@ -811,7 +812,8 @@ OSStatus SecTaskValidateForRequirement(SecTaskRef task, CFStringRef requirement)
 
 - (NSUInteger)privilegesTimeLeft
 {
-    return (NSUInteger)(ceil([_timerExpirationDate timeIntervalSinceNow]/60.0));
+    NSTimeInterval secondsLeft = [_timerExpirationDate timeIntervalSinceNow];
+    return (secondsLeft > 0) ? (NSUInteger)ceil(secondsLeft / 60.0) : 0;
 }
 
 - (BOOL)userHasAdminPrivileges
@@ -1211,19 +1213,19 @@ OSStatus SecTaskValidateForRequirement(SecTaskRef task, CFStringRef requirement)
                     // post a notification to inform the Dock tile plugin
                     [self postPrivilegesChangedNotification];
                     
-                    // update the status item
-                    dispatch_async(dispatch_get_main_queue(), ^{ [self showStatusItem:[self->_privilegesApp showInMenuBar]]; });
-                    
+                    NSUInteger removeAfterMinutes = (!isRestricted && !adminEnforced) ? [self->_privilegesApp expirationInterval] : 0;
+                    if (removeAfterMinutes > 0) {
+
+                        os_log(OS_LOG_DEFAULT, "DayPrivileges: Administrator privileges are automatically revoked in %{public}@", [MTPrivileges stringForDuration:removeAfterMinutes localized:NO naturalScale:NO]);
+                        [self scheduleExpirationTimerWithInterval:removeAfterMinutes isSavedTimer:NO isAutoRenew:NO];
+
+                    } else {
+
+                        dispatch_async(dispatch_get_main_queue(), ^{ [self showStatusItem:[self->_privilegesApp showInMenuBar]]; });
+                    }
+
                     if (!isRestricted && !adminEnforced) {
-                        
-                        NSUInteger removeAfterMinutes = [self->_privilegesApp expirationInterval];
-                        
-                        if (removeAfterMinutes > 0) {
-                            
-                            os_log(OS_LOG_DEFAULT, "DayPrivileges: Administrator privileges are automatically revoked in %{public}@", [MTPrivileges stringForDuration:removeAfterMinutes localized:NO naturalScale:NO]);
-                            [self scheduleExpirationTimerWithInterval:removeAfterMinutes isSavedTimer:NO isAutoRenew:NO];
-                        }
-                        
+
                         // remote logging
                         if ([self->_privilegesApp remoteLoggingConfiguration]) {
                             [self remoteLoggingTaskWithReason:reason];

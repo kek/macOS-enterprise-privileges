@@ -41,6 +41,7 @@ int main(void)
 
         check(policy.expirationInterval == 540, @"Fresh defaults must be nine hours");
         check(policy.showInMenuBar, @"Menu bar must be enabled by default");
+        check(policy.showRemainingTimeInMenuBar, @"Menu bar countdown must be enabled by default");
         check(!policy.expirationIntervalIsForced && !policy.showInMenuBarIsForced,
               @"Defaults must remain configurable");
         check(policy.authenticationRequired, @"Independent fork requires authentication by default");
@@ -52,10 +53,16 @@ int main(void)
               @"Explicitly disabling menu bar must persist");
         [policy setShowInMenuBar:YES];
         check(policy.showInMenuBar, @"Menu bar can be reenabled");
+        [policy setShowRemainingTimeInMenuBar:NO];
+        check(!policy.showRemainingTimeInMenuBar && saved.values[kMTDefaultsShowRemainingTimeInMenuBarKey] != nil,
+              @"Explicitly disabling the countdown must persist");
+        [policy setShowRemainingTimeInMenuBar:YES];
+        check(policy.showRemainingTimeInMenuBar, @"Menu bar countdown can be reenabled");
 
         configured.values[kMTDefaultsExpirationIntervalKey] = @60;
         configured.values[kMTDefaultsExpirationIntervalMaxKey] = @30;
         configured.values[kMTDefaultsShowInMenuBarKey] = @NO;
+        configured.values[kMTDefaultsShowRemainingTimeInMenuBarKey] = @NO;
         configured.values[kMTDefaultsRequireReasonKey] = @YES;
         configured.forced = [NSSet setWithArray:configured.values.allKeys];
         check(policy.expirationInterval == 30, @"Fork-specific maximum still applies");
@@ -63,6 +70,8 @@ int main(void)
               @"Fork-specific management is recognized");
         check(!policy.showInMenuBar && policy.reasonRequired,
               @"Fork-specific settings override saved defaults");
+        check(!policy.showRemainingTimeInMenuBar && policy.showRemainingTimeInMenuBarIsForced,
+              @"Managed countdown setting must override the saved preference");
 
         [configured.values removeAllObjects];
         [saved.values removeAllObjects];

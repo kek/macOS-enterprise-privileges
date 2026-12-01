@@ -65,6 +65,11 @@ exit code 1, missing reasons with 4, and unaccepted policies with 8. Supply
 Reason and policy prompts stop safely on EOF. The CLI retains managed limits,
 authentication requirements, and the agent's expiration timer.
 
+CLI grants and renewals update the menu bar icon and countdown using the same
+expiration deadline as `DayPrivilegesCLI --status`. Removing privileges clears
+the countdown. The countdown is enabled by default and can be turned off in
+Settings.
+
 This supports terminal use within the logged-in user's macOS session. A signed
 installation with its agent and privileged services is required; it does not
 provide a standalone SSH-only daemon. Background menu bar indicators and
